@@ -54,8 +54,13 @@ public abstract class ComputeEntity {
 		
 		/*Now we actually handle the collision*/
 		
-		//If the collision results in death for both entities, don't waste compute
-		if (!a.handleCollisionLogic(b) && !b.handleCollisionLogic(a)) {return;}
+		//If the collision results in death for both entities, don't waste compute.
+		//I have to compute the booleans separately because an if statement will
+		//fail early if "a" fails the collision logic, meaning b never gets called.
+		//(ask me how I found out)
+		boolean aCollisionReturn = a.handleCollisionLogic(b);
+		boolean bCollisionReturn = b.handleCollisionLogic(a);
+		if (!aCollisionReturn && !bCollisionReturn) {return;}
 		
 		//Velocity retrieval
 		double adx = a.dx;

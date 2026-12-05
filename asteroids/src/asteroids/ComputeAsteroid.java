@@ -27,6 +27,11 @@ public class ComputeAsteroid extends ComputeEntity {
 	double angle;
 	int size;
 	
+	//A flag that signals asteroid death.
+	//I use a flag so that child asteroids
+	//have the updated vector
+	boolean shouldSplit = false;
+	
 	public ComputeAsteroid (ListEditor listEditor, double x_pos, double y_pos, double angle, double velocity, int size) {
 		this.setListEditor(listEditor);
 		this.setPx(x_pos);
@@ -75,6 +80,8 @@ public class ComputeAsteroid extends ComputeEntity {
 	
 	@Override
 	public void tick(KeyboardInterface ki, MouseInterface mi, int panelSize_x, int panelSize_y) {
+		
+		if (shouldSplit) {split(); return;}
 		
 		double x = getPx();
 		double y = getPy();
@@ -129,7 +136,7 @@ public class ComputeAsteroid extends ComputeEntity {
 	@Override
 	public boolean handleCollisionLogic(ComputeEntity e) {
 		if (e instanceof ComputeBullet || e instanceof ComputePlayer) {
-			split();
+			shouldSplit = true;
 			return false;
 		}
 		

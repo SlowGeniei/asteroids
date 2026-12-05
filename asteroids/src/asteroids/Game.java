@@ -82,6 +82,6 @@ public class Game {
 	
 	private void setup () {
 		player = new ComputePlayer (450, 250, listEditor);
-		for (int i = 0; i < 5; i++) {new ComputeAsteroid (listEditor, 0, 0);}
+		for (int i = 0; i < 1; i++) {new ComputeAsteroid (listEditor, 0, 0);}
 	}
 }
