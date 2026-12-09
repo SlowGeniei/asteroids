@@ -2,6 +2,8 @@ package asteroids;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
@@ -52,10 +54,13 @@ public class Asteroids {
 			g.fillRect(wm.getDrawPanelXOffset(), wm.getDrawPanelYOffset(), wm.getDrawPanelSizeX(), wm.getDrawPanelSizeY());
 			
 			/*Draw graphics entities*/
-			for (GraphicsEntity e : listEditor.getGraphicsEntities()) {
-				ComputeEntity ce = e.getCe();
-				if (ce != null) {
-					e.paint(ce.getPos_x() + wm.getDrawPanelXOffset(), ce.getPos_y() + wm.getDrawPanelYOffset(), 1, g);
+			List<GraphicsEntity> gEntities = listEditor.getGraphicsEntities();
+			if (gEntities != null) {
+				for (GraphicsEntity e : gEntities) {
+					ComputeEntity ce = e.getCe();
+					if (ce != null) {
+						e.paint(ce.getPos_x() + wm.getDrawPanelXOffset(), ce.getPos_y() + wm.getDrawPanelYOffset(), 1, g);
+					}
 				}
 			}
 			
@@ -72,11 +77,13 @@ public class Asteroids {
 			//g.fillOval(mi.getMouseX() + wm.getDrawPanelXOffset(), mi.getMouseY() + wm.getDrawPanelYOffset(), 5, 5);
 			
 			/*Draw UI elements*/
-			for (UIEntity e : listEditor.getUIEntities()) {
-				e.paint(g, wm, ki, mi);
+			List<UIEntity> uiEntities = listEditor.getUIEntities();
+			if (uiEntities != null) {
+				for (UIEntity e : uiEntities) {
+					e.paint(g, wm, ki, mi);
+				}
 			}
 		});
-		rp.start();
 		
 		cp = new ComputeProcessor (targetFPS, this);
 		
@@ -91,8 +98,6 @@ public class Asteroids {
 		ch = new CollisionHandler(listEditor);
 		
 		game = new Game (listEditor, jf, ki, mi, rp, cp, wm, ch);
-		
-		cp.start();
 	}
 	
 	public void tick () {game.tick();}

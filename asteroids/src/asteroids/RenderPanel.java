@@ -62,6 +62,8 @@ public class RenderPanel extends JPanel {
     /** The rendering logic passed through to {@link GraphicsProcessor}.*/
 	private PaintLogic paintLogic;
 	
+	private boolean started = false;
+	
     /**
      * Creates and initializes a new {@link RenderPanel}.
      *
@@ -83,6 +85,9 @@ public class RenderPanel extends JPanel {
 		this.width = width;
 		this.height = height;
 		this.targetFPS = targetFPS;
+		
+		graphicsProcessor = new GraphicsProcessor (width, height, targetFPS, this, paintLogic);
+		latestBuffer = graphicsProcessor.getLatestBuffer();
 	}
 	
 	/**
@@ -104,6 +109,9 @@ public class RenderPanel extends JPanel {
 		this.width = (int) preferredSize.getWidth();
 		this.height = (int) preferredSize.getHeight();
 		this.targetFPS = targetFPS;
+		
+		graphicsProcessor = new GraphicsProcessor (width, height, targetFPS, this, paintLogic);
+		latestBuffer = graphicsProcessor.getLatestBuffer();
 	}
 	
     /**
@@ -124,8 +132,6 @@ public class RenderPanel extends JPanel {
 	 */
 	public void start () {
 		
-		graphicsProcessor = new GraphicsProcessor (width, height, targetFPS, this, paintLogic);
-		latestBuffer = graphicsProcessor.getLatestBuffer();
 		graphicsProcessor.start();
 	}
 	

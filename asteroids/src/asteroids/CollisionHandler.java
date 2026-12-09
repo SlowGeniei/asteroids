@@ -25,7 +25,9 @@ public class CollisionHandler {
 	public void rebuildMap () {
 
 		map.clear();
-		List<ComputeEntity> entities = listEditor.getComputeEntities();
+		List<ComputeEntity> entities;
+		if ((entities = listEditor.getComputeEntities()) == null) {return;}
+		
 		for (ComputeEntity ce : entities) {
 			
 			CellKey key = new CellKey(collapse(ce.getPos_x()),collapse(ce.getPos_y()));
@@ -34,7 +36,9 @@ public class CollisionHandler {
 	}
 	
 	public void checkCollisionsSlow () {
-		List<ComputeEntity> entities = listEditor.getComputeEntities();
+		List<ComputeEntity> entities;
+		if ((entities = listEditor.getComputeEntities()) == null) {return;}
+		
 		int size = entities.size();
 		
 		for (int i = 0; i < size; i++) {

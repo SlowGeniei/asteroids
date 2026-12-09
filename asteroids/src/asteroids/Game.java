@@ -1,12 +1,14 @@
 package asteroids;
 
 import java.awt.Color;
+import java.util.List;
 
 import javax.swing.JFrame;
 
 public class Game {
 
 	UIDataBar healthBar;
+	UIDataBar energyBar;
 	ComputePlayer player;
 	
 	JFrame jf;
@@ -40,7 +42,8 @@ public class Game {
 		this.ch = ch;
 		
 		initializeUI();
-		setup();
+		initializeEntities();
+		start();
 	}
 	
 	public void tick() {
@@ -63,8 +66,11 @@ public class Game {
 		}
 		
 		//tick all compute entities
-		for (ComputeEntity e : listEditor.getComputeEntities()) {
-			e.tick(ki, mi, wm.getDrawPanelSizeX(), wm.getDrawPanelSizeY());
+		List<ComputeEntity> entities = listEditor.getComputeEntities();
+		if (entities != null) {
+			for (ComputeEntity e : entities) {
+				e.tick(ki, mi, wm.getDrawPanelSizeX(), wm.getDrawPanelSizeY());
+			}
 		}
 		
 		//update ui
@@ -76,11 +82,17 @@ public class Game {
 		listEditor.applyScheduledEdits();
 	}
 	
-	private void initializeUI () {
-		healthBar = new UIDataBar (listEditor, Color.BLACK, Color.RED, Color.GREEN, 25, 25, 100, 100, 20, 100);
+	private void start () {
+		rp.start();
+		cp.start();
 	}
 	
-	private void setup () {
+	private void initializeUI () {
+		healthBar = new UIDataBar (listEditor, Color.BLACK, Color.RED, Color.GREEN, 25, 25, 100, 100, 20, 100);
+		energyBar = new UIDataBar (listEditor, Color.BLACK, Color.LIGHT_GRAY, Color.YELLOW, 25, 50, 100, 100, 20, 100);
+	}
+	
+	private void initializeEntities () {
 		player = new ComputePlayer (450, 250, listEditor);
 		for (int i = 0; i < 1; i++) {new ComputeAsteroid (listEditor, 0, 0);}
 	}

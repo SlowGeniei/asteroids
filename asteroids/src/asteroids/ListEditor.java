@@ -8,6 +8,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class ListEditor {
 
+	boolean editing = false;
+	
 	private final List<ComputeEntity> computeEntities = new ArrayList<>();
 	private final List<GraphicsEntity> graphicsEntities = new CopyOnWriteArrayList<>();
 	private final List<UIEntity> uiEntities = new ArrayList<>();
@@ -33,6 +35,8 @@ public class ListEditor {
 	 * Fails silently.
 	 */
 	public void applyScheduledEdits () {
+		editing = true;
+		
 		computeEntities.addAll(ceScheduleAdd);
 		computeEntities.removeIf(ceScheduleRemove::contains);
 		
@@ -48,24 +52,29 @@ public class ListEditor {
 		geScheduleRemove.clear();
 		uiScheduleAdd.clear();
 		uiScheduleRemove.clear();
+		
+		editing = false;
 	}
 
 	/**
 	 * DO NOT EDIT THIS LIST.
 	 * Schedule edits using schedule add/remove methods
 	 * @return
+	 * The current list of entities or, if currently applying edits, null
 	 */
-	public List<ComputeEntity> getComputeEntities () {return computeEntities;}
+	public List<ComputeEntity> getComputeEntities () {if (!editing) {return computeEntities;} else {return null;}}
 	/**
 	 * DO NOT EDIT THIS LIST.
 	 * Schedule edits using schedule add/remove methods
 	 * @return
+	 * The current list of entities or, if currently applying edits, null
 	 */
-	public List<GraphicsEntity> getGraphicsEntities () {return graphicsEntities;}
+	public List<GraphicsEntity> getGraphicsEntities () {if (!editing) {return graphicsEntities;} else {return null;}}
 	/**
 	 * DO NOT EDIT THIS LIST.
 	 * Schedule edits using schedule add/remove methods
 	 * @return
+	 * The current list of entities or, if currently applying edits, null
 	 */
-	public List<UIEntity> getUIEntities () {return uiEntities;}
+	public List<UIEntity> getUIEntities () {if (!editing) {return uiEntities;} else {return null;}}
 }
